@@ -1,0 +1,41 @@
+.container{
+
+    height: 100px;
+    width: 700px;
+    display: flex;
+    flex-direction: row;
+    border: 2px solid black;
+    justify-content: flex-start;
+    align-items: center;
+    
+}
+
+#click_counter{
+    
+    display: flex;
+    flex-direction: row;
+    justify-content:center;
+    align-items: center;
+    margin-left: 25px;
+    
+   
+    
+}
+#click_count{
+   font-size: 25px;
+   margin-left: 25px;
+   
+}
+
+#timer{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 50px;
+    
+   
+}
+#timer_display{
+    font-size: 25px;
+}

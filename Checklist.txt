@@ -1,0 +1,85 @@
+escription
+The purpose of this project is to get you use to working in the Node.js platform.
+Create a simple web server that takes two parameters as input.
+The web server should use these 2 parameters to decide how/what to send back to the client.
+
+Parts
+    - A NodeJS web server listening on port 3000
+    - The server checks for 2 query parameters: username and highscore
+    - Create a custom module called Highscores
+    - This module should have a method that returns the current top highscore
+        - ex: {username: "b1ue", highscore: 25}
+    - This module should have a method that adds a new highscore to the list of highscores if the username is not already in the list
+        - If the username is already in the list, have the highscore in the list get updated with the new highscore
+        - Just keep a local array of all highscores in the module since we don't know how to use a database yet
+    - This module should have a method that returns the entire list of highscores
+    - If the server detects that the query parameters of, username and highscore, are not in the request
+        - Have the response send down the current top highscore
+    - If the server detects that the query parameters of, username and highscore, are in the request
+        - Insert the username/highscore into the array of highscores
+        - Have the response send down the entire list of updated highscores
+
+Rubric: Ensure your code is coded in the ESM System and NOT CommonJS
+    - The NodeJS web server successfully listens on a port: 1 (true)
+    - The server accepts and checks for 2 query parameters: 1 (true)
+    - The methods described are in a separate module and are properly imported: 2 (true)
+    - The method that returns the top highscore is functional: 1 (true)
+    - The method that inserts/updates a highscore by username is functional: 2 (true)
+    - The method that returns the entire list of highscores is functional: 1 (true)
+    - The server sends down the current top highscore when the 2 query parameters don't exist in the request: 2 (true)
+    - The server sends down the entire list of updated highscores when the query parameters do exist: 2 (true)
+
+
+Maybe I could have like a clicker that functions on a timer
+Where you click a button as many times as possible in 10 seconds(expand to 30).
+At the end it prompts you for a username and uploads your score to a leaderboard,
+prints that leaderboard as a table maybe?
+
+// ToDo
+
+Clicker and Timer game:
+Have a button that records your clicks and a countdown timer for 30 seconds (10 seconds for the sake of time rn), at the end it records your score
+
+Html + CSS
+
+js
+
+ 
+ on click of button increment the count and starts timer
+ store final count as a score to use in the leaderboard
+ create a timer that counts down
+ alert after countdown that prompts for a user name and resets the game, store username for leaderboard
+
+node.js
+
+create a leaderboard using the returned click score and usernames
+
+
+
+------------------------------------------------------------------------------------------------------------------------------
+okay here is what I need now after making game
+
+In Highscores:
+    - have a way to get the returned value from the returned variables of countdown() in the clientside
+    - method that returns the current top highscore
+
+    - method that adds a new highscore to the list of highscores if the username is not already in the list
+        - use local array
+        - updates highscore if username is in the list
+
+    - method that returns the entire list of highscores
+
+In server: 
+    - handle request from client
+    - If server detects that the query parameters of, username and highscore, are not in the request
+        - response sends down the current top highscore
+    - If server detects that the query parameters of, username and highscore, are in the request
+        - Insert the username/highscore into the array of highscores
+        - response sends down the entire list of updated highscores
+
+Client:
+    - Request highscores from server
+        - need to create fetch http://localhost:3000/?username=cahiel&highscore=20
+        - once i get result can loop over array and append to a table in html
+            - maybe dynamically create the table?
+    - Make a button that requests list of current highscores
